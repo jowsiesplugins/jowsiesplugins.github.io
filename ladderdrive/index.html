@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LadderDrive · Jowsie's Plug-ins</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="LadderDrive: a free, open-source drive plug-in with a resonant ladder filter and LFO, modelled on a hardware pedal. AU, VST3 and AAX for Mac and Windows.">
+<style>
+@font-face{font-family:"Baloo Bhai 2";src:url("../assets/fonts/BalooBhai2-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Baloo Bhai 2";src:url("../assets/fonts/BalooBhai2-ExtraBold.ttf") format("truetype");font-weight:800;font-display:swap}
+:root{--bg:#2c2c2c;--ink:#ececd6;--muted:#a9a79a;--hover:#ededa9;--press:#dcdc8c;--focus:#f6ff00;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,.btn{font-family:"Baloo Bhai 2",system-ui,sans-serif}
+h1{font-weight:800;font-size:clamp(36px,6vw,56px);line-height:1.05;letter-spacing:.18em;margin:0}
+h2{font-weight:800;font-size:clamp(26px,3.5vw,34px);line-height:1.1;margin:0 0 14px}
+a{color:var(--ink)}a:hover{color:var(--hover)}
+main{max-width:1000px;margin:0 auto;padding:0 20px 60px}
+section{padding:44px 0;border-top:2px solid #3d3d3a}
+.note{background:#3a3a36;color:var(--ink);font-size:14px;padding:8px 14px;border-radius:10px;display:inline-block}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:22px;line-height:1;padding:16px 26px;border-radius:32px;background:var(--ink);color:var(--bg);text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--hover);color:var(--bg);box-shadow:0 4px 4px rgba(246,255,0,.25)}
+.btn:active{background:var(--press);box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+.btn:focus-visible,a:focus-visible,audio:focus-visible{outline:none;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--focus)}
+.btn[aria-disabled=true]{opacity:.55;cursor:default}
+.btn svg{width:24px;height:24px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{max-width:1000px;margin:0 auto;padding:40px 20px 28px}
+header p{margin:10px 0 0;color:var(--muted)}
+.shot{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+</style>
+<header>
+  <h1>LADDERDRIVE</h1>
+  <p>Free, open-source drive with a resonant ladder filter and LFO · Jowsie's Plug-ins</p>
+  <p><span class="note">Test page: the final design comes later.</span></p>
+</header>
+<main>
+  <img class="shot" src="ladderdrive-panel.jpg" width="1600" height="923" alt="The LadderDrive plug-in panel: Gain Staging, EQ and LFO sections with sliders and switches on a dark plate.">
+
+  <style>
+  .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:8px}
+  .clip{background:#353533;border-radius:16px;padding:16px 18px}
+  .clip b{display:block;margin-bottom:4px}
+  .clip span{display:block;color:var(--muted);font-size:14px;margin-bottom:10px}
+  .clip audio{width:100%}
+  </style>
+  <section id="listen" aria-labelledby="h-listen">
+    <h2 id="h-listen">Listen</h2>
+    <p>Each clip plays dry first, then through LadderDrive.</p>
+    <div class="clips" id="clips"></div>
+  </section>
+
+  <section id="story" aria-labelledby="h-story">
+    <h2 id="h-story">The journey: from pedal to plug-in</h2>
+    <p>LadderDrive is an open-source homage to my Moog MF Drive pedal, capturing the character of its gain and its smooth ladder filter. I also added a few features I miss in the pedal.</p>
+    <p>I love my MF Drive dearly. Ever since I got it, it has been on my pedalboard, and I've used it for mixing too. My biggest gripe is that it's mono, so using it on stereo sources always meant printing each side separately. The filter has a glorious quack to it, but the pedal lacks an LFO for movement, so anyone using it on a board or in a mix has to turn the knob by hand or add an expression pedal.</p>
+    <p>So, why not make a digital version of it and make it a bit more DAW-friendly?</p>
+    <p>I made a standard audio file in Pro Tools containing filter sweeps, static waves, noise, plucks, some guitar playing recorded through my trusty audio interface, and some arpeggios and bass lines from my synth. Then I recorded that same file through the MF Drive almost 300 times, with different settings each time. That adds up to about 36 hours of recordings.</p>
+    <p>Claude helped me analyse all these takes and build a model that approximates the character of the pedal. I checked the results, listened closely and gave instructions to shape the sound as close to the pedal as possible.</p>
+    <p>But the proof is in the pudding, right? A few people blind-tested the plug-in against the pedal, and most of them couldn't pick out the pedal. To me, that was all the pudding I needed. Next, I designed the plug-in's UI and tooltips in Figma. I hate knobs in computer UIs, so I went for sliders! (I'm willing to die on that hill, too.)</p>
+    <p>I was quite happy with the result. The first LadderDrive already had the LFO, but it still needed tweaking to get it right. I also added a Bright switch to make LadderDrive a bit more flexible. The MF Drive has a serious dip above about 6 kHz; with the filter near fully open, Bright moves that cut-off up to about 10 kHz. That way, cymbals don't lose all their sparkle when you use it on drums. And of course, LadderDrive works in stereo.</p>
+    <p>LadderDrive is now available to download for anyone who wants it. The project is completely open source: the plug-in is free, and the code is on GitHub. If you'd like to support the roughly 80 hours of work I put into this, you're welcome to. (Mostly, I'd like to cover the cost of the Apple Developer account I needed to sign the plug-in.) If you just want to download it and use it, that's fine too. And if you want to build a version with knobs, go ahead: fork the repo.</p>
+  </section>
+
+  <section id="download" aria-labelledby="h-download">
+    <h2 id="h-download">Download</h2>
+    <div class="row">
+      <a class="btn" aria-disabled="true" role="link">Download for macOS</a>
+      <a class="btn" aria-disabled="true" role="link">Download for Windows</a>
+    </div>
+    <p class="note" style="margin-top:16px">The installers come here after testing.</p>
+    <p>Source code: <a href="https://github.com/jowsiesplugins/LadderDrive">github.com/jowsiesplugins/LadderDrive</a> (GNU AGPL v3)</p>
+  </section>
+
+  <section id="support" aria-labelledby="h-support">
+    <h2 id="h-support">Support LadderDrive</h2>
+    <p>LadderDrive is free. If it ends up in your mixes and you'd like to say thanks, a tip helps cover the costs of signing and releasing it.</p>
+    <a class="btn" href="#support" aria-disabled="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      Support with PayPal</a>
+    <p class="note" style="margin-top:16px">The PayPal link goes here once the account is ready.</p>
+  </section>
+
+  <style>
+  footer{font-size:14px;color:var(--muted)}
+  footer h3{font-family:"Baloo Bhai 2",system-ui,sans-serif;font-size:18px;color:var(--ink);margin:18px 0 4px}
+  footer p{margin:0 0 8px}
+  </style>
+  <footer>
+    <h3>Credits</h3>
+    <p>Built with JUCE (AGPLv3). Fonts: Baloo 2 and Baloo Bhai 2 by Ek Type (SIL Open Font License). LadderDrive is open source under the GNU AGPL v3; the source code is on GitHub.</p>
+    <h3>Trademarks</h3>
+    <p>VST is a registered trademark of Steinberg Media Technologies GmbH. AAX and Pro Tools are trademarks of Avid Technology, Inc. Audio Units, Mac and macOS are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. Moog, Minifooger, MF Drive and DFAM are trademarks or product names of Moog Music Inc. (an inMusic company). All other trademarks belong to their respective owners. LadderDrive is an independent project and is not affiliated with, endorsed by or sponsored by Moog Music, inMusic or any of the companies above.</p>
+  </footer>
+</main>
+
+<script>
+{
+  const clips = [
+    ["bass-heavy.mp3", "Bass, heavy", "Dry → LadderDrive → stacked"],
+    ["bass-light-overdrive.mp3", "Bass, light overdrive", "Dry → LadderDrive → stacked"],
+    ["guitar-distortion.mp3", "Guitar, distortion", "Dry → LadderDrive"],
+    ["guitar-lofi.mp3", "Guitar, lo-fi", "Dry → LadderDrive"],
+    ["drums-acoustic.mp3", "Acoustic drums (on the master)", "Dry → LadderDrive"],
+    ["drums-electronic-lfo.mp3", "Electronic drums with LFO", "Dry → LadderDrive"],
+    ["dfam-1.mp3", "Moog DFAM 1", "Dry → LadderDrive"],
+    ["dfam-2.mp3", "Moog DFAM 2", "Dry → LadderDrive"]
+  ];
+  const box = document.getElementById("clips");
+  for (const [file, title, sub] of clips) {
+    const d = document.createElement("div"); d.className = "clip";
+    const b = document.createElement("b"); b.textContent = title;
+    const s = document.createElement("span"); s.textContent = sub;
+    const a = document.createElement("audio"); a.controls = true; a.preload = "none"; a.src = "audio/" + file; a.setAttribute("aria-label", title);
+    d.append(b, s, a); box.appendChild(d);
+  }
+  // one clip at a time
+  box.addEventListener("play", e => { for (const a of box.querySelectorAll("audio")) if (a !== e.target) a.pause(); }, true);
+}
+</script>
+</body>
+</html>
