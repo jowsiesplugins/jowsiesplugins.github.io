@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>LadderDrive · Jowsie's Plug-ins</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/jp-logo.svg" type="image/svg+xml">
 <meta name="description" content="LadderDrive: a free, open-source drive plug-in with a resonant ladder filter and LFO, modelled on a hardware pedal. AU, VST3 and AAX for Mac and Windows.">
 <style>
 @font-face{font-family:"Baloo Bhai 2";src:url("../assets/fonts/BalooBhai2-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
@@ -31,34 +32,77 @@ section{padding:44px 0;border-top:2px solid #3d3d3a}
 <body>
 
 <style>
-header{max-width:1000px;margin:0 auto;padding:40px 20px 28px}
-header p{margin:10px 0 0;color:var(--muted)}
-.shot{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.top{max-width:1000px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;font-family:"Baloo Bhai 2",system-ui,sans-serif;font-weight:700;font-size:clamp(21px,2.6vw,28px)}
+.brand img{width:64px;height:64px;margin-left:-5.6px}   /* the logo's artwork starts 5.6 px into its box: line its left edge up with the text below */
+.nav{font-family:"Baloo Bhai 2",system-ui,sans-serif;font-weight:700;font-size:clamp(21px,2.6vw,28px);text-decoration:none;text-align:right}
+.intro{font-family:"Baloo Bhai 2",system-ui,sans-serif;font-weight:700;font-size:clamp(21px,2.6vw,28px);line-height:1.5;margin:24px 0}
+.intro a{text-decoration:none}
+.frame{border:1px solid var(--ink);border-radius:8px;padding:10px}
+.shot{display:block;width:100%;height:auto}
+.dl{text-align:center;padding:24px 0 8px}
+.dl h2{font-weight:700;font-size:24px;margin:0 0 16px}
+.dl .row{justify-content:center}
+.dl .row+.row{margin-top:16px}
+.dl .soon{color:var(--muted);font-size:14px;line-height:1.6;margin:14px 0 0}
+.dl .soon a{color:inherit}
+.btn{font-size:24px;padding:16px;min-height:70px}
+.btn svg{width:36px;height:36px}
+.btn.ic svg{width:30px;height:30px}
+@media(max-width:640px){.brand{gap:10px;font-size:19px}.nav{font-size:19px}.brand img{width:44px;height:44px;margin-left:-3.85px}.btn{font-size:20px;min-height:60px}}
 </style>
-<header>
-  <h1>LADDERDRIVE</h1>
-  <p>Free, open-source drive with a resonant ladder filter and LFO · Jowsie's Plug-ins</p>
-  <p><span class="note">Test page: the final design comes later.</span></p>
+<header class="top">
+  <a class="brand" href="./"><img src="../assets/jp-logo.svg" width="64" height="64" alt="">Jowsie’s Plug-ins</a>
+  <a class="nav" href="#" aria-current="page">LadderDrive</a>
 </header>
 <main>
-  <img class="shot" src="ladderdrive-panel.jpg" width="1600" height="923" alt="The LadderDrive plug-in panel: Gain Staging, EQ and LFO sections with sliders and switches on a dark plate.">
+  <p class="intro">LadderDrive is an open-source homage to my Moog MF Drive<a href="#trademarks" aria-label="trademark note">*</a> pedal, capturing the character of the gain and the smooth ladder filter. I also added a few features I miss in the pedal.</p>
+  <div class="frame"><img class="shot" src="ladderdrive-panel.jpg" width="1600" height="923" alt="The LadderDrive plug-in panel: Gain Staging, EQ and LFO sections with sliders and switches on a dark plate."></div>
+
+  <section class="dl" id="download" aria-labelledby="h-dl" style="border-top:0">
+    <h2 id="h-dl">Download VST/AU/AAX:</h2>
+    <div class="row">
+      <a class="btn" href="https://github.com/jowsiesplugins/LadderDrive/releases/download/v1.0.0/LadderDrive-1.0.0-mac.dmg">MacOS Download</a>
+      <a class="btn" href="https://github.com/jowsiesplugins/LadderDrive/releases/download/v1.0.0/LadderDrive-1.0.0-windows.zip">Win Download (ZIP)</a>
+    </div>
+    <div class="row">
+      <a class="btn ic" href="https://github.com/jowsiesplugins/LadderDrive"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>LadderDrive GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="btn" href="https://www.paypal.com/ncp/payment/7WUD456KKKHZ4" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Support LadderDrive<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
+    </div>
+    <p class="soon">Version 1.0.0 · free, no account needed<br>
+      Mac: macOS 11 or newer, Apple silicon and Intel (AU, VST3, AAX) · DMG, 18 MB<br>
+      Windows: Windows 10 or 11, 64-bit (VST3, AAX) · ZIP, 8.6 MB<br>
+      To install, open the download and follow “How to install.txt”. To uninstall, delete the same files.<br>
+      <a href="https://github.com/jowsiesplugins/LadderDrive/releases">All versions and checksums</a></p>
+  </section>
 
   <style>
-  .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:8px}
-  .clip{background:#353533;border-radius:16px;padding:16px 18px}
-  .clip b{display:block;margin-bottom:4px}
-  .clip span{display:block;color:var(--muted);font-size:14px;margin-bottom:10px}
-  .clip audio{width:100%}
+  .clips{display:grid;gap:16px;margin-top:8px}
+  .clip{background:#353533;border-radius:16px;padding:16px 18px 18px;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"play meta time" "wave wave wave";column-gap:14px;row-gap:12px;align-items:center}
+  .play{grid-area:play;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center}
+  .play:hover{background:var(--hover);box-shadow:0 4px 4px rgba(246,255,0,.25)}
+  .play:active{background:var(--press)}
+  .play:focus-visible,.wave:focus-visible{outline:none;box-shadow:0 0 0 3px #353533,0 0 0 6px var(--focus)}
+  .play svg{width:22px;height:22px}
+  .meta b{display:block;font-family:"Baloo Bhai 2",system-ui,sans-serif;font-weight:700;font-size:20px;line-height:1.2}
+  .meta span{color:var(--muted);font-size:14px}
+  .time{grid-area:time;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wave{grid-area:wave;position:relative;height:56px;cursor:pointer;border-radius:4px;touch-action:none}
+  .bars{position:absolute;inset:0;display:flex;align-items:center;gap:2px}
+  .bars i{flex:1;background:#66655d;border-radius:2px;min-height:2px}
+  .bars.on{clip-path:inset(0 100% 0 0)}
+  .bars.on i{background:var(--ink)}
+  .wave:hover .bars:not(.on) i{background:#7a7970}
+  .clip.playing{background:#3b3b38}
   </style>
   <section id="listen" aria-labelledby="h-listen">
-    <h2 id="h-listen">Listen</h2>
+    <h2 id="h-listen">Sound clips</h2>
     <p>Each clip plays dry first, then through LadderDrive.</p>
     <div class="clips" id="clips"></div>
   </section>
 
   <section id="story" aria-labelledby="h-story">
     <h2 id="h-story">The journey: from pedal to plug-in</h2>
-    <p>LadderDrive is an open-source homage to my Moog MF Drive pedal, capturing the character of its gain and its smooth ladder filter. I also added a few features I miss in the pedal.</p>
     <p>I love my MF Drive dearly. Ever since I got it, it has been on my pedalboard, and I've used it for mixing too. My biggest gripe is that it's mono, so using it on stereo sources always meant printing each side separately. The filter has a glorious quack to it, but the pedal lacks an LFO for movement, so anyone using it on a board or in a mix has to turn the knob by hand or add an expression pedal.</p>
     <p>So, why not make a digital version of it and make it a bit more DAW-friendly?</p>
     <p>I made a standard audio file in Pro Tools containing filter sweeps, static waves, noise, plucks, some guitar playing recorded through my trusty audio interface, and some arpeggios and bass lines from my synth. Then I recorded that same file through the MF Drive almost 300 times, with different settings each time. That adds up to about 36 hours of recordings.</p>
@@ -68,23 +112,14 @@ header p{margin:10px 0 0;color:var(--muted)}
     <p>LadderDrive is now available to download for anyone who wants it. The project is completely open source: the plug-in is free, and the code is on GitHub. If you'd like to support the roughly 80 hours of work I put into this, you're welcome to. (Mostly, I'd like to cover the cost of the Apple Developer account I needed to sign the plug-in.) If you just want to download it and use it, that's fine too. And if you want to build a version with knobs, go ahead: fork the repo.</p>
   </section>
 
-  <section id="download" aria-labelledby="h-download">
-    <h2 id="h-download">Download</h2>
-    <div class="row">
-      <a class="btn" aria-disabled="true" role="link">Download for macOS</a>
-      <a class="btn" aria-disabled="true" role="link">Download for Windows</a>
-    </div>
-    <p class="note" style="margin-top:16px">The installers come here after testing.</p>
-    <p>Source code: <a href="https://github.com/jowsiesplugins/LadderDrive">github.com/jowsiesplugins/LadderDrive</a> (GNU AGPL v3)</p>
-  </section>
 
   <section id="support" aria-labelledby="h-support">
     <h2 id="h-support">Support LadderDrive</h2>
     <p>LadderDrive is free. If it ends up in your mixes and you'd like to say thanks, a tip helps cover the costs of signing and releasing it.</p>
-    <a class="btn" href="#support" aria-disabled="true">
+    <a class="btn" href="https://www.paypal.com/ncp/payment/7WUD456KKKHZ4" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
       Support with PayPal</a>
-    <p class="note" style="margin-top:16px">The PayPal link goes here once the account is ready.</p>
+    <p style="color:var(--muted);font-size:14px;margin-top:14px">Opens PayPal.</p>
   </section>
 
   <style>
@@ -95,13 +130,14 @@ header p{margin:10px 0 0;color:var(--muted)}
   <footer>
     <h3>Credits</h3>
     <p>Built with JUCE (AGPLv3). Fonts: Baloo 2 and Baloo Bhai 2 by Ek Type (SIL Open Font License). LadderDrive is open source under the GNU AGPL v3; the source code is on GitHub.</p>
-    <h3>Trademarks</h3>
+    <h3 id="trademarks">Trademarks</h3>
     <p>VST is a registered trademark of Steinberg Media Technologies GmbH. AAX and Pro Tools are trademarks of Avid Technology, Inc. Audio Units, Mac and macOS are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. Moog, Minifooger, MF Drive and DFAM are trademarks or product names of Moog Music Inc. (an inMusic company). All other trademarks belong to their respective owners. LadderDrive is an independent project and is not affiliated with, endorsed by or sponsored by Moog Music, inMusic or any of the companies above.</p>
   </footer>
 </main>
 
 <script>
 {
+  const PEAKS = {"bass-heavy.mp3":{"d":27.82,"p":[4,4,4,4,39,52,77,86,47,63,72,65,64,68,68,97,90,43,53,37,94,86,99,84,82,84,97,69,62,60,53,81,70,66,66,80,94,80,78,72,71,67,57,67,65,78,62,67,75,60,47,64,80,71,64,62,62,63,60,59,58,65,64,63,56,51,66,48,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,43,49,67,68,44,61,66,62,61,63,63,89,74,47,52,39,79,72,90,73,75,76,70,65,57,57,50,74,65,61,61,78,99,93,100,78,70,64,52,61,61,74,52,71,69,53,43,70,85,69,64,60,62,58,57,56,56,61,63,62,47,51,67,37,4,4,4,4,4,4,4,4,4,4,4,4,4]},"bass-light-overdrive.mp3":{"d":39.36,"p":[4,4,4,4,4,4,4,4,47,43,47,54,44,37,38,47,71,61,48,78,32,58,33,58,55,64,12,77,27,72,44,54,49,73,19,67,48,78,76,80,54,75,36,69,30,76,32,66,75,73,26,61,37,54,25,68,65,80,46,51,43,57,31,64,66,79,42,58,36,64,75,86,74,55,63,5,4,4,4,4,4,4,4,4,4,4,4,4,56,44,56,53,54,35,49,58,81,62,56,78,42,58,44,60,65,68,29,74,40,70,54,58,58,73,36,61,59,79,87,86,55,91,23,87,22,85,43,79,83,85,15,78,34,67,20,77,75,92,42,64,43,73,28,74,74,93,37,76,32,77,89,100,81,65,71,4,4,4,4,4]},"dfam-1.mp3":{"d":12.79,"p":[4,4,4,21,43,56,65,87,70,50,8,59,36,31,18,7,81,70,58,29,79,53,96,54,17,50,39,42,10,18,39,94,58,45,67,54,94,58,44,25,55,38,20,19,6,92,57,61,42,75,75,81,52,9,56,29,40,18,11,69,81,27,10,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,87,67,97,86,100,84,56,76,85,82,46,61,48,100,92,88,86,94,90,91,77,55,93,83,62,54,37,87,95,96,77,97,87,94,87,55,87,79,80,47,49,62,99,92,82,94,88,98,85,66,64,93,78,54,59,35,13,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]},"dfam-2.mp3":{"d":12.74,"p":[4,4,4,4,4,4,4,4,4,41,25,44,32,62,15,53,26,53,52,28,28,9,60,19,55,19,48,55,39,52,20,51,26,56,16,25,45,46,52,28,47,30,64,25,50,34,49,55,22,28,6,62,15,57,34,43,58,33,54,14,53,23,56,21,22,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,70,62,80,82,94,46,81,48,100,70,60,55,24,94,51,97,52,100,82,82,69,48,93,66,82,41,53,62,85,80,65,85,80,98,48,77,59,96,73,53,56,25,98,47,99,57,95,89,72,72,42,97,58,86,41,49,71,77,16,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]},"drums-acoustic.mp3":{"d":23.2,"p":[4,41,31,8,4,94,9,4,52,22,8,5,66,5,8,57,20,8,4,66,4,4,55,15,7,4,91,70,83,56,13,6,45,68,4,4,63,13,7,75,33,6,7,65,12,6,96,22,4,4,58,11,31,38,36,45,49,27,20,12,7,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,80,32,18,83,36,14,24,79,31,18,80,24,32,57,69,32,19,81,22,10,59,60,29,16,88,46,99,87,52,27,15,88,19,6,72,48,25,17,87,25,29,78,46,25,49,78,20,5,80,40,39,96,88,91,100,74,70,58,47,37,27,21,16,13,10,7,6,4,4,4,4,4,4,4,4,4,4,4,4,4,4]},"drums-electronic-lfo.mp3":{"d":31.49,"p":[37,50,18,70,25,33,57,25,64,35,17,60,19,67,34,17,63,26,58,41,14,60,22,60,45,17,61,29,51,45,27,59,25,48,58,17,59,36,39,58,27,4,4,4,4,4,4,4,71,74,39,94,43,75,81,41,90,64,57,80,51,90,55,61,91,48,84,68,40,91,52,84,65,42,100,51,74,73,40,94,54,71,77,42,95,59,60,77,55,4,4,4,4,4,4,4,4,4,4,4,4,96,51,70,70,38,97,50,66,73,42,92,60,63,82,36,93,61,50,82,59,87,60,45,92,41,84,72,23,91,52,78,67,41,98,33,81,78,29,93,62,15,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]},"guitar-distortion.mp3":{"d":16.99,"p":[4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,80,94,94,87,87,95,89,83,87,81,91,88,94,90,81,89,93,92,93,88,89,89,85,96,91,92,86,100,83,96,87,92,94,83,90,99,96,89,87,91,94,93,91,88,86,87,92,88,89,80,99,88,91,85,93,87,71,82,86,87,93,83,90,93,88,92,87,84,76,70,77,71,64,71,67,67,71,68,65,69,75,74,75,68,69,80,77,70,73,68,67,69,66,67,70,68,65,66,65,67,67,65,72,65,69,66,64,69,68,73,70,74,64,65,67,67,65,71,75,75,76,67,69,72,75,69,69,67,67,69,68,63,66,61,65,74,7,4,4,4,4,4,4,4]},"guitar-lofi.mp3":{"d":32.89,"p":[4,4,4,4,4,40,100,95,79,70,69,52,64,71,61,91,75,65,86,71,62,52,35,72,71,43,62,68,67,67,82,79,73,73,70,62,51,40,35,34,33,29,24,22,21,17,15,14,14,12,10,9,9,8,6,6,6,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,13,69,84,70,62,61,49,56,77,32,77,56,46,74,69,62,49,36,49,57,40,45,58,60,56,71,70,66,67,60,51,45,35,28,28,26,21,17,17,15,13,10,10,10,9,7,6,6,6,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]}};
   const clips = [
     ["bass-heavy.mp3", "Bass, heavy", "Dry → LadderDrive → stacked"],
     ["bass-light-overdrive.mp3", "Bass, light overdrive", "Dry → LadderDrive → stacked"],
@@ -112,16 +148,55 @@ header p{margin:10px 0 0;color:var(--muted)}
     ["dfam-1.mp3", "Moog DFAM 1", "Dry → LadderDrive"],
     ["dfam-2.mp3", "Moog DFAM 2", "Dry → LadderDrive"]
   ];
-  const box = document.getElementById("clips");
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>';
+  const fmt = t => { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  const box = document.getElementById("clips"), players = [];
   for (const [file, title, sub] of clips) {
-    const d = document.createElement("div"); d.className = "clip";
-    const b = document.createElement("b"); b.textContent = title;
-    const s = document.createElement("span"); s.textContent = sub;
-    const a = document.createElement("audio"); a.controls = true; a.preload = "none"; a.src = "audio/" + file; a.setAttribute("aria-label", title);
-    d.append(b, s, a); box.appendChild(d);
+    const info = PEAKS[file] || { d: 0, p: [] };
+    const bars = info.p.map(v => '<i style="height:' + v + '%"></i>').join("");
+    const el = document.createElement("div"); el.className = "clip";
+    el.innerHTML = '<button type="button" class="play" aria-label="Play">' + PLAY + '</button>' +
+      '<div class="meta"><b></b><span></span></div><div class="time">0:00 / ' + fmt(info.d) + '</div>' +
+      '<div class="wave" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="' + Math.round(info.d) + '" aria-valuenow="0"><div class="bars">' + bars + '</div><div class="bars on">' + bars + '</div></div>';
+    el.querySelector("b").textContent = title; el.querySelector(".meta span").textContent = sub;
+    el.querySelector(".wave").setAttribute("aria-label", title + ": position");
+    box.appendChild(el);
+    const p = { el, file, dur: info.d, audio: null, btn: el.querySelector(".play"), wave: el.querySelector(".wave"), on: el.querySelector(".bars.on"), time: el.querySelector(".time") };
+    players.push(p);
+    const audio = () => {
+      if (!p.audio) {
+        p.audio = new Audio("audio/" + file); p.audio.preload = "auto";
+        p.audio.addEventListener("timeupdate", () => draw(p));
+        p.audio.addEventListener("loadedmetadata", () => { p.dur = p.audio.duration || p.dur; draw(p); });
+        p.audio.addEventListener("play", () => { for (const q of players) if (q !== p && q.audio) q.audio.pause(); p.btn.innerHTML = PAUSE; p.btn.setAttribute("aria-label", "Pause"); el.classList.add("playing"); tick(p); });
+        p.audio.addEventListener("pause", () => { p.btn.innerHTML = PLAY; p.btn.setAttribute("aria-label", "Play"); el.classList.remove("playing"); });
+        p.audio.addEventListener("ended", () => { p.audio.currentTime = 0; draw(p); });
+      }
+      return p.audio;
+    };
+    p.btn.addEventListener("click", () => { const a = audio(); a.paused ? a.play().catch(() => {}) : a.pause(); });
+    const seekTo = frac => { const a = audio(); const go = () => { a.currentTime = Math.min(0.999, Math.max(0, frac)) * (a.duration || p.dur); draw(p); };
+      a.readyState >= 1 ? go() : a.addEventListener("loadedmetadata", go, { once: true }); if (a.paused) a.play().catch(() => {}); };
+    let dragging = false;
+    const fracOf = e => { const r = p.wave.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
+    p.wave.addEventListener("pointerdown", e => { dragging = true; p.wave.setPointerCapture(e.pointerId); seekTo(fracOf(e)); });
+    p.wave.addEventListener("pointermove", e => { if (dragging) seekTo(fracOf(e)); });
+    p.wave.addEventListener("pointerup", () => { dragging = false; });
+    p.wave.addEventListener("keydown", e => {
+      const a = audio(), d = a.duration || p.dur, t = a.currentTime || 0;
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") { seekTo((t + 5) / d); e.preventDefault(); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { seekTo((t - 5) / d); e.preventDefault(); }
+      else if (e.key === " " || e.key === "Enter") { a.paused ? a.play().catch(() => {}) : a.pause(); e.preventDefault(); }
+    });
   }
-  // one clip at a time
-  box.addEventListener("play", e => { for (const a of box.querySelectorAll("audio")) if (a !== e.target) a.pause(); }, true);
+  function draw(p) {
+    const t = p.audio ? p.audio.currentTime : 0, d = (p.audio && p.audio.duration) || p.dur || 1, f = Math.min(1, t / d);
+    p.on.style.clipPath = "inset(0 " + ((1 - f) * 100).toFixed(2) + "% 0 0)";
+    p.time.textContent = fmt(t) + " / " + fmt(d);
+    p.wave.setAttribute("aria-valuenow", Math.round(t)); p.wave.setAttribute("aria-valuetext", fmt(t) + " of " + fmt(d));
+  }
+  function tick(p) { if (!p.audio || p.audio.paused) return; draw(p); requestAnimationFrame(() => tick(p)); }
 }
 </script>
 </body>
