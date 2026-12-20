@@ -94,6 +94,14 @@ section{padding:44px 0;border-top:2px solid #3d3d3a}
   .bars.on i{background:var(--ink)}
   .wave:hover .bars:not(.on) i{background:#7a7970}
   .clip.playing{background:#3b3b38}
+  @media(max-width:640px){
+    .clips{gap:10px}
+    .clip{padding:10px 12px 12px;column-gap:10px;row-gap:8px;border-radius:12px}
+    .play{width:40px;height:40px}.play svg{width:17px;height:17px}
+    .meta b{font-size:16px}.meta span,.time{font-size:12.5px}
+    .meta span{display:block;line-height:1.35}
+    .wave{height:40px}
+  }
   </style>
   <section id="listen" aria-labelledby="h-listen">
     <h2 id="h-listen">Sound clips</h2>
@@ -152,17 +160,30 @@ section{padding:44px 0;border-top:2px solid #3d3d3a}
   const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>';
   const fmt = t => { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
   const box = document.getElementById("clips"), players = [];
+  // as many bars as fit (3 px bar + 2 px gap), so phones get fewer, wider bars instead of invisible ones
+  function drawBars(p) {
+    const L = p.peaks.length, w = p.wave.clientWidth || 600;
+    const n = Math.max(16, Math.min(L, Math.floor((w + 2) / 5)));
+    if (p.nBars === n) return; p.nBars = n;
+    let h = "";
+    for (let i = 0; i < n; i++) {
+      let m = 0; for (let k = Math.floor(i * L / n); k < Math.max(Math.floor((i + 1) * L / n), Math.floor(i * L / n) + 1); k++) m = Math.max(m, p.peaks[k] || 0);
+      h += '<i style="height:' + m + '%"></i>';
+    }
+    p.wave.querySelectorAll(".bars").forEach(b => b.innerHTML = h);
+  }
+  let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => players.forEach(drawBars), 120); });
   for (const [file, title, sub] of clips) {
     const info = PEAKS[file] || { d: 0, p: [] };
-    const bars = info.p.map(v => '<i style="height:' + v + '%"></i>').join("");
     const el = document.createElement("div"); el.className = "clip";
     el.innerHTML = '<button type="button" class="play" aria-label="Play">' + PLAY + '</button>' +
       '<div class="meta"><b></b><span></span></div><div class="time">0:00 / ' + fmt(info.d) + '</div>' +
-      '<div class="wave" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="' + Math.round(info.d) + '" aria-valuenow="0"><div class="bars">' + bars + '</div><div class="bars on">' + bars + '</div></div>';
+      '<div class="wave" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="' + Math.round(info.d) + '" aria-valuenow="0"><div class="bars"></div><div class="bars on"></div></div>';
     el.querySelector("b").textContent = title; el.querySelector(".meta span").textContent = sub;
     el.querySelector(".wave").setAttribute("aria-label", title + ": position");
     box.appendChild(el);
     const p = { el, file, dur: info.d, audio: null, btn: el.querySelector(".play"), wave: el.querySelector(".wave"), on: el.querySelector(".bars.on"), time: el.querySelector(".time") };
+    p.peaks = info.p; drawBars(p);
     players.push(p);
     const audio = () => {
       if (!p.audio) {
